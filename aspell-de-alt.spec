@@ -4,15 +4,17 @@ Summary(pl.UTF-8):	Niemiecki słownik ze starą pisownią dla aspella
 Name:		aspell-de-alt
 Version:	2.1
 %define	subv	1
-Release:	3
+Release:	4
 Epoch:		1
 License:	GPL v2
 Group:		Applications/Text
-Source0:	http://ftp.gnu.org/gnu/aspell/dict/de/aspell6-de-alt-%{version}-%{subv}.tar.bz2
+Source0:	https://ftp.gnu.org/gnu/aspell/dict/de/aspell6-de-alt-%{version}-%{subv}.tar.bz2
 # Source0-md5:	13245374b03088608d729fd15c58cd7a
 URL:		http://aspell.sourceforge.net/
-BuildRequires:	aspell >= 3:0.60
-Requires:	aspell >= 3:0.60
+# first release with dictionary hashes independent of size_t
+BuildRequires:	aspell >= 3:0.60.8.3-2
+BuildRequires:	which
+Requires:	aspell >= 3:0.60.8.3-2
 BuildArch:	noarch
 BuildRoot:	%{tmpdir}/%{name}-%{version}-root-%(id -u -n)
 
